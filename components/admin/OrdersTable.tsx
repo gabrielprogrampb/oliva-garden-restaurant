@@ -49,7 +49,7 @@ const mockOrders = [
         total: 67500,
         totalUsd: 1850.00,
         status: 'pending',
-        method: 'transferencia',
+        method: 'whatsapp',
         date: '07/02/2026 16:00',
         address: 'San Jacinto, Sector 4, Bloque 2'
     },

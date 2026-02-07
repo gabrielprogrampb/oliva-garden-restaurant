@@ -10,7 +10,8 @@ import {
   Upload,
   CheckCircle2,
   AlertCircle,
-  Loader2
+  Loader2,
+  MessageCircle
 } from 'lucide-react';
 import { useExchangeRate } from '@/lib/hooks/useExchangeRate';
 import Button from '../ui/Button';
@@ -66,7 +67,7 @@ export default function PaymentGateway({
       id: 'whatsapp' as PaymentMethod,
       name: 'WhatsApp Business',
       description: 'Efectivo o Coordinación Directa',
-      icon: Smartphone,
+      icon: MessageCircle,
       color: 'bg-green-500',
       available: true,
       currencies: ['USD', 'VES'],
@@ -254,7 +255,7 @@ export default function PaymentGateway({
             {selectedMethod === 'whatsapp' && (
               <div className="space-y-4">
                 <div className="flex items-center gap-3 text-green-600 dark:text-green-400">
-                  <Smartphone className="w-6 h-6" />
+                  <MessageCircle className="w-6 h-6" />
                   <h4 className="font-semibold text-lg">Comunicación vía WhatsApp</h4>
                 </div>
                 <p className="text-olive-600 dark:text-cream-300">

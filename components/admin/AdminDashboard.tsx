@@ -12,7 +12,8 @@ import {
   Package,
   CreditCard,
   Smartphone,
-  AlertCircle
+  AlertCircle,
+  MessageCircle
 } from 'lucide-react';
 import {
   AreaChart,
@@ -65,9 +66,10 @@ export default function AdminDashboard() {
 
   // Payment methods distribution
   const paymentMethodsData = [
-    { name: 'Pago Móvil', value: 50, color: '#D4816E' },
-    { name: 'Stripe', value: 30, color: '#3D4F3D' },
-    { name: 'Efectivo', value: 15, color: '#FBBC05' },
+    { name: 'Pago Móvil', value: 45, color: '#D4816E' },
+    { name: 'Stripe', value: 25, color: '#3D4F3D' },
+    { name: 'WhatsApp Business', value: 15, color: '#25D366' },
+    { name: 'Efectivo', value: 10, color: '#FBBC05' },
     { name: 'PayPal', value: 5, color: '#0070BA' },
   ];
 
@@ -83,7 +85,7 @@ export default function AdminDashboard() {
   // Recent orders
   const recentOrders = [
     { id: '#3847', customer: 'María González', total: 85000, status: 'delivered', method: 'pago-movil' },
-    { id: '#3846', customer: 'Carlos Pérez', total: 125000, status: 'preparing', method: 'stripe' },
+    { id: '#3846', customer: 'Carlos Pérez', total: 125000, status: 'preparing', method: 'whatsapp' },
     { id: '#3845', customer: 'Ana Rodríguez', total: 67500, status: 'pending', method: 'cash' },
     { id: '#3844', customer: 'Luis Martínez', total: 95000, status: 'delivered', method: 'paypal' },
   ];
@@ -150,6 +152,7 @@ export default function AdminDashboard() {
       case 'pago-movil': return Smartphone;
       case 'stripe': return CreditCard;
       case 'paypal': return DollarSign;
+      case 'whatsapp': return MessageCircle;
       case 'cash': return DollarSign;
       default: return Package;
     }
