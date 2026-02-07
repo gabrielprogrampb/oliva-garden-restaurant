@@ -1,0 +1,117 @@
+oliva-garden-restaurant/
+├── app/
+│   ├── (routes)/
+│   │   ├── page.tsx                    # Home page
+│   │   ├── menu/
+│   │   │   └── page.tsx               # Menu page
+│   │   ├── reservations/
+│   │   │   └── page.tsx               # Reservations
+│   │   ├── about/
+│   │   │   └── page.tsx               # About us
+│   │   ├── cart/
+│   │   │   └── page.tsx               # Cart page
+│   │   └── checkout/
+│   │       └── page.tsx               # Checkout flow
+│   ├── admin/
+│   │   ├── page.tsx                   # Admin dashboard
+│   │   ├── menu-manager/
+│   │   │   └── page.tsx               # Menu CRUD
+│   │   ├── orders/
+│   │   │   └── page.tsx               # Order management
+│   │   └── analytics/
+│   │       └── page.tsx               # Analytics dashboard
+│   ├── api/
+│   │   ├── menu/
+│   │   │   └── route.ts               # Menu API
+│   │   ├── orders/
+│   │   │   └── route.ts               # Orders API
+│   │   ├── payments/
+│   │   │   ├── stripe/
+│   │   │   │   └── route.ts           # Stripe webhook
+│   │   │   └── pago-movil/
+│   │   │       └── route.ts           # PagoMóvil validation
+│   │   └── exchange-rate/
+│   │       └── route.ts               # Venezuelan exchange rate
+│   ├── layout.tsx                     # Root layout
+│   ├── globals.css                    # Global styles
+│   └── providers.tsx                  # Context providers
+├── components/
+│   ├── layout/
+│   │   ├── Navbar.tsx                 # Sticky navigation
+│   │   ├── Footer.tsx                 # Footer component
+│   │   └── PageTransition.tsx         # Page transitions
+│   ├── home/
+│   │   ├── HeroSection.tsx            # Parallax hero
+│   │   ├── FeaturedDishes.tsx         # Featured menu items
+│   │   ├── ChefSection.tsx            # About the chef
+│   │   ├── InstagramFeed.tsx          # Live Instagram
+│   │   └── NewsletterSection.tsx      # Newsletter signup
+│   ├── menu/
+│   │   ├── MenuGrid.tsx               # Menu display
+│   │   ├── MenuFilters.tsx            # Category filters
+│   │   ├── DishCard.tsx               # Individual dish
+│   │   └── DishModal.tsx              # Dish details modal
+│   ├── cart/
+│   │   ├── CartDrawer.tsx             # Floating cart
+│   │   ├── CartItem.tsx               # Cart item component
+│   │   └── CartSummary.tsx            # Order summary
+│   ├── checkout/
+│   │   ├── PaymentGateway.tsx         # Payment selector
+│   │   ├── StripeForm.tsx             # Stripe payment
+│   │   ├── PagoMovilForm.tsx          # PagoMóvil custom
+│   │   ├── DeliveryForm.tsx           # Delivery details
+│   │   └── OrderConfirmation.tsx      # Success screen
+│   ├── admin/
+│   │   ├── AdminDashboard.tsx         # Main dashboard
+│   │   ├── MenuManager.tsx            # Menu CRUD interface
+│   │   ├── OrdersTable.tsx            # Orders management
+│   │   ├── AnalyticsCharts.tsx        # Charts & metrics
+│   │   └── ExchangeRateManager.tsx    # Rate updater
+│   ├── ui/
+│   │   ├── Button.tsx                 # Custom button
+│   │   ├── Input.tsx                  # Custom input
+│   │   ├── Modal.tsx                  # Modal component
+│   │   ├── Card.tsx                   # Card component
+│   │   └── LoadingSpinner.tsx         # Loading states
+│   └── shared/
+│       ├── WhatsAppButton.tsx         # Floating WhatsApp
+│       ├── LanguageSelector.tsx       # ES/EN toggle
+│       ├── ThemeToggle.tsx            # Dark/Light mode
+│       └── ScrollToTop.tsx            # Scroll button
+├── lib/
+│   ├── supabase/
+│   │   ├── client.ts                  # Supabase client
+│   │   ├── auth.ts                    # Auth helpers
+│   │   └── database.types.ts          # TypeScript types
+│   ├── stripe/
+│   │   └── client.ts                  # Stripe config
+│   ├── hooks/
+│   │   ├── useCart.ts                 # Cart state hook
+│   │   ├── useMenu.ts                 # Menu data hook
+│   │   ├── useExchangeRate.ts         # Exchange rate hook
+│   │   └── useScroll.ts               # Scroll animations
+│   ├── utils/
+│   │   ├── currency.ts                # Currency formatters
+│   │   ├── whatsapp.ts                # WhatsApp message
+│   │   └── animations.ts              # Framer variants
+│   └── constants/
+│       ├── menu.ts                    # Menu categories
+│       └── delivery-zones.ts          # Maracaibo zones
+├── public/
+│   ├── images/
+│   │   ├── hero/
+│   │   ├── dishes/
+│   │   └── logo/
+│   └── videos/
+│       └── hero-background.mp4
+├── styles/
+│   └── animations.css                 # Custom animations
+├── supabase/
+│   ├── migrations/
+│   │   └── 001_initial_schema.sql     # Database schema
+│   └── seed.sql                       # Sample data
+├── package.json
+├── tsconfig.json
+├── tailwind.config.ts
+├── next.config.js
+└── README.md

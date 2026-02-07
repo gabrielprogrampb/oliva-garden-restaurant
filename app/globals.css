@@ -1,0 +1,265 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Raleway:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 61, 79, 61;
+  --background-start-rgb: 245, 241, 232;
+  --background-end-rgb: 255, 255, 255;
+  --olive-500: #3D4F3D;
+  --terracotta-500: #D4816E;
+  --cream-200: #F5F1E8;
+  --gold-500: #C9A962;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: var(--cream-200);
+  font-family: 'Raleway', sans-serif;
+  overflow-x: hidden;
+}
+
+/* Dark Mode */
+.dark body {
+  background: #1A221A;
+  color: #F5F1E8;
+}
+
+/* Scrollbar personalizado */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F5F1E8;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: #232E23;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3D4F3D;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2F3E2F;
+}
+
+/* Animaciones personalizadas */
+@keyframes gradient-shift {
+
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: gradient-shift 8s ease infinite;
+}
+
+/* Efectos de texto */
+.text-gradient {
+  background: linear-gradient(135deg, #C9A962 0%, #D4816E 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-outline {
+  text-shadow:
+    -1px -1px 0 var(--olive-500),
+    1px -1px 0 var(--olive-500),
+    -1px 1px 0 var(--olive-500),
+    1px 1px 0 var(--olive-500);
+}
+
+/* Glass morphism */
+.glass {
+  background: rgba(245, 241, 232, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.dark .glass {
+  background: rgba(26, 34, 26, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Hover effects */
+.hover-lift {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 60px -20px rgba(61, 79, 61, 0.4);
+}
+
+.dark .hover-lift:hover {
+  box-shadow: 0 20px 60px -20px rgba(201, 169, 98, 0.3);
+}
+
+/* Parallax container */
+.parallax-container {
+  perspective: 1000px;
+  transform-style: preserve-3d;
+}
+
+.parallax-layer {
+  will-change: transform;
+}
+
+/* Smooth reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Custom cursors */
+.cursor-fancy {
+  cursor: url('/images/cursor-custom.png'), auto;
+}
+
+/* Image overlay effect */
+.image-overlay {
+  position: relative;
+  overflow: hidden;
+}
+
+.image-overlay::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(61, 79, 61, 0.3) 0%, rgba(201, 169, 98, 0.3) 100%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: 1;
+}
+
+.image-overlay:hover::before {
+  opacity: 1;
+}
+
+.image-overlay img {
+  transition: transform 0.6s ease;
+}
+
+.image-overlay:hover img {
+  transform: scale(1.1);
+}
+
+/* Loading spinner */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spinner {
+  animation: spin-slow 1s linear infinite;
+}
+
+/* Typography utilities */
+.font-display {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.font-body {
+  font-family: 'Raleway', Helvetica, Arial, sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+/* Section spacing */
+.section-padding {
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+}
+
+@media (min-width: 768px) {
+  .section-padding {
+    padding-top: 7rem;
+    padding-bottom: 7rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section-padding {
+    padding-top: 10rem;
+    padding-bottom: 10rem;
+  }
+}
+
+/* Button utilities */
+.btn-primary {
+  @apply bg-olive-500 text-cream-200 px-8 py-4 rounded-md font-semibold hover:bg-olive-600 transition-all duration-300 shadow-olive hover:shadow-olive-lg hover:-translate-y-1;
+}
+
+.btn-secondary {
+  @apply bg-terracotta-500 text-white px-8 py-4 rounded-md font-semibold hover:bg-terracotta-600 transition-all duration-300 shadow-warm hover:shadow-warm-lg hover:-translate-y-1;
+}
+
+.btn-outline {
+  @apply border-2 border-olive-500 text-olive-500 px-8 py-4 rounded-md font-semibold hover:bg-olive-500 hover:text-cream-200 transition-all duration-300;
+}
+
+/* Input utilities */
+.input-custom {
+  @apply w-full px-4 py-3 bg-white dark:bg-olive-900 border-2 border-olive-200 dark:border-olive-700 rounded-md focus:outline-none focus:border-gold-500 transition-colors duration-300;
+}
+
+/* Card utilities */
+.card-elegant {
+  @apply bg-white dark:bg-olive-900 rounded-xl shadow-olive hover:shadow-olive-lg transition-all duration-300 overflow-hidden;
+}
+
+/* Page transitions */
+.page-transition {
+  animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
